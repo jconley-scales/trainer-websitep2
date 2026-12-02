@@ -2,6 +2,7 @@ import Link from "next/link";
 import { NAV_LINKS, SITE } from "@/lib/site";
 import { NavLink } from "./NavLink";
 
+/** Dark band at the foot of every public page: who, where, a way to get in touch, every page. */
 export function SiteFooter() {
   return (
     <footer className="site-footer">
@@ -22,11 +23,6 @@ export function SiteFooter() {
                 </NavLink>
               </li>
             ))}
-            <li>
-              <Link className="nav-link" href="/book">
-                Book a session
-              </Link>
-            </li>
             <li>
               <NavLink className="nav-link" href="/privacy">
                 Privacy

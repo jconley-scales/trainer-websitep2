@@ -230,37 +230,24 @@ test.describe("/ (public home page)", () => {
     await expect(page.locator("footer")).toHaveCount(1);
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
     await expect(page.locator('a.skip-link[href="#main-content"]')).toHaveCount(1);
-    for (const id of ["about", "pricing", "gallery", "testimonials", "contact"]) {
+    for (const id of ["steps", "services", "about", "testimonials", "contact"]) {
       await expect(page.locator(`section[aria-labelledby="${id}-title"] h2`)).toHaveCount(1);
     }
     const main = page.locator("main#main-content");
     for (const [name, href] of [
+      ["See prices", "/pricing"],
+      ["Send a message", "/contact"],
+      ["See prices and packages", "/pricing"],
       ["Read more about Jervaughn", "/about"],
-      ["See pricing details", "/pricing"],
       ["Read more testimonials", "/testimonials"],
       ["Get in touch with Jervaughn", "/contact"],
     ]) {
-      await expect(main.getByRole("link", { name })).toHaveAttribute("href", href);
+      await expect(main.getByRole("link", { name, exact: true })).toHaveAttribute("href", href);
     }
-    // Every package price is on the home page; the photo grid has every photo.
-    for (const price of ["$85", "$400", "$750", "$1,050", "$120", "$425", "$785", "$1,125"]) {
-      await expect(main.locator(".price-total", { hasText: price })).toHaveCount(1);
-    }
-    await expect(main.locator(".gallery-button")).toHaveCount(5);
-  });
-
-  test("a gallery photo opens larger in a dialog and closes again", async ({ page }) => {
-    await page.goto("/");
-    const first = page.locator(".gallery-button").first();
-    await first.click();
-    const dialog = page.getByRole("dialog");
-    await expect(dialog).toBeVisible();
-    await expect(dialog.getByRole("img")).toBeVisible();
-    await dialog.getByRole("button", { name: "Close photo" }).click();
-    await expect(dialog).toBeHidden();
-    await first.click();
-    await page.keyboard.press("Escape");
-    await expect(page.getByRole("dialog")).toBeHidden();
+    await expect(main.getByRole("link", { name: "Book a session" })).toHaveCount(2);
+    await expect(main.locator(".highlights-list li")).toHaveCount(4);
+    await expect(main.locator(".steps-list > li")).toHaveCount(3);
+    await expect(main.locator(".service-card")).toHaveCount(4);
   });
 
   test("phone width (375px): no horizontal scroll, controls still 48px", async ({ page }) => {
@@ -294,8 +281,10 @@ test.describe("/ (public home page)", () => {
 const PUBLIC_NAV = [
   ["Home", "/"],
   ["About", "/about"],
+  ["Services", "/services"],
   ["Pricing", "/pricing"],
   ["Testimonials", "/testimonials"],
+  ["FAQ", "/faq"],
   ["Contact", "/contact"],
 ] as const;
 
@@ -304,6 +293,14 @@ const PUBLIC_PAGES = [
   { path: "/pricing", nav: "Pricing", h1: "Session prices", title: /^Pricing \| / },
   { path: "/testimonials", nav: "Testimonials", h1: "What clients say", title: /^Testimonials \| / },
   { path: "/contact", nav: "Contact", h1: "Get in touch", title: /^Contact \| / },
+  { path: "/services", nav: "Services", h1: "Training services", title: /^Services \| / },
+  {
+    path: "/services/balance-fall-prevention",
+    nav: "Services",
+    h1: "Balance and fall prevention training for older adults",
+    title: /^Balance and fall prevention training for older adults \| /,
+  },
+  { path: "/faq", nav: "FAQ", h1: "Frequently asked questions", title: /^FAQ \| / },
 ] as const;
 
 /** The contact form's submit button is disabled until the page has hydrated. */

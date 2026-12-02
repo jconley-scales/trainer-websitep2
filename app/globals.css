@@ -7,18 +7,19 @@
   --line-height: 1.6;
 
   /* Colors (WCAG 2.1 AA: body text >= 4.5:1, UI/focus >= 3:1 on --color-bg)
-     Palette: "green-black and bone" - bone type on a green-black ground, panels a
-     small step lighter, pale jade for actions and links. */
-  --color-bg: #141a18;
-  --color-surface: #1d2522;
-  --color-text: #e4e6e1; /* ≈14:1 on --color-bg */
-  --color-text-muted: #a9aea6; /* ≈7.8:1 on --color-bg */
-  --color-primary: #9fc7b8; /* ≈9.8:1 on --color-bg */
-  --color-primary-dark: #c4e0d5; /* hover: one step lighter on a dark ground */
-  --color-on-primary: #141a18;
-  --color-border: #7d867f; /* form fields: ≈4.8:1 on --color-bg */
-  --color-focus: #f0b45a;
-  --color-error: #ff9b8f;
+     Palette: "cream and forest" - near-black green type on warm cream, white
+     cards, pale-green bands, forest green for actions and links. Ratios are
+     against --color-bg; all still pass on --color-bg-alt and --color-bg-tint. */
+  --color-bg: #fffdf9;
+  --color-surface: #ffffff;
+  --color-text: #1e2a24; /* ≈14.6:1 */
+  --color-text-muted: #4d5b54; /* ≈7:1 */
+  --color-primary: #0e7a4e; /* ≈5.3:1; ≈4.65:1 on --color-bg-tint */
+  --color-primary-dark: #0a5e3c; /* hover: one step darker on a light ground */
+  --color-on-primary: #ffffff;
+  --color-border: #6b7a72; /* form fields: ≈4.4:1 */
+  --color-focus: #b8590a; /* ≈4.6:1 */
+  --color-error: #b42318; /* ≈6.5:1 */
 
   /* Sizing */
   --min-target: 48px;
@@ -26,18 +27,26 @@
   --content-width: 40rem;
 
   /* Marketing additions */
-  --color-accent: #9fc7b8;
-  --color-accent-dark: #c4e0d5;
-  --color-on-accent: #141a18;
-  --color-bg-alt: #1d2522;
-  --color-bg-tint: #26302d;
-  --color-line: #2f3a36; /* hairline card and divider borders */
+  --color-accent: #0e7a4e;
+  --color-accent-dark: #0a5e3c;
+  --color-on-accent: #ffffff;
+  --color-bg-alt: #eef5f0; /* pale-green section bands */
+  --color-bg-tint: #e7f1eb; /* hover and selected fills */
+  --color-line: #d5e2da; /* hairline card and divider borders */
+  --color-band: #0a5e3c; /* the deep-green highlights strip */
+  --color-on-band: #ffffff; /* ≈7.8:1 on --color-band */
+  --color-footer: #13201b; /* the near-black green footer band */
+  --color-on-footer: #ffffff; /* ≈16.8:1 */
+  --color-footer-link: #9fc7b8; /* ≈9.1:1 */
+  --color-footer-muted: #a9b5ae; /* ≈7.9:1 */
+  --color-footer-line: #2f3d37;
+  --color-footer-focus: #f0b45a; /* ≈9.1:1, the focus ring on the dark band */
 
   /* Hero and page headers sit on the same ground as the page. */
-  --color-hero: #141a18;
-  --color-on-hero: #e4e6e1;
-  --color-hero-lead: #e4e6e1;
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px rgb(0 0 0 / 0.3);
+  --color-hero: #fffdf9;
+  --color-on-hero: #1e2a24;
+  --color-hero-lead: #1e2a24;
+  --shadow-card: 0 1px 2px rgb(30 42 36 / 0.08), 0 4px 16px rgb(30 42 36 / 0.08);
   --radius: 8px;
   --radius-lg: 16px;
   --site-width: 70rem;
@@ -48,7 +57,7 @@
   --t-press: 140ms;
   --t-hover: 180ms;
 
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 *,
@@ -280,8 +289,8 @@ button:disabled {
 }
 
 button.button-danger:hover:not(:disabled) {
-  border-color: #ffc2ba;
-  background: #ffc2ba;
+  border-color: #8f1c13;
+  background: #8f1c13;
 }
 
 /* Sessions home */
@@ -442,8 +451,8 @@ button.slot-row:hover:not(:disabled) {
 
 /* Navigation bar. Every link is an inline-flex target of at least 48px. */
 .nav {
-  border-bottom: 1px solid var(--color-border);
-  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-surface);
 }
 
 .nav-inner {
@@ -483,6 +492,9 @@ button.slot-row:hover:not(:disabled) {
   flex: none;
   width: 44px;
   height: 44px;
+  /* The logo is a white line drawing, so it sits on a forest-green tile. */
+  border-radius: var(--radius);
+  background: var(--color-primary);
 }
 
 .nav-links {
@@ -565,7 +577,7 @@ button.slot-row:hover:not(:disabled) {
   margin: 2rem 0 0;
 }
 
-/* Hero: a flat field of brand green, one dominant display line reversed out. */
+/* Hero: the cream page ground, one dominant headline beside the lead photo. */
 .hero {
   padding-block: 5.5rem 5rem;
   background: var(--color-hero);
@@ -592,9 +604,9 @@ button.slot-row:hover:not(:disabled) {
 
 .hero-title {
   margin: 0 0 1.5rem;
-  /* One very large size: the page's dominant type. */
-  font-size: clamp(2.6rem, 6vw, 4.75rem);
-  line-height: 1.05;
+  /* The page's dominant type, sized to sit beside the photo. */
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  line-height: 1.15;
   letter-spacing: -0.02em;
   color: var(--color-on-hero);
 }
@@ -625,33 +637,10 @@ button.slot-row:hover:not(:disabled) {
   font-weight: 600;
 }
 
-/* On the dark ground: jade fill for the action, a bone outline for the secondary. */
-.hero .button--accent {
-  border-color: var(--color-accent);
-  background: var(--color-accent);
-  color: var(--color-on-accent);
-}
+/* Hero buttons use the site's normal button styles: a forest fill for the
+   action, a forest outline for the others. */
 
-.hero .button--accent:hover {
-  background: var(--color-accent-dark);
-  border-color: var(--color-accent-dark);
-  color: var(--color-on-accent);
-}
-
-.hero .button-secondary,
-.hero .button.button-secondary {
-  background: transparent;
-  border-color: var(--color-on-hero);
-  color: var(--color-on-hero);
-}
-
-.hero .button.button-secondary:hover {
-  background: rgb(228 230 225 / 0.12);
-  border-color: var(--color-on-hero);
-  color: var(--color-on-hero);
-}
-
-/* Dedicated-page header: the same green field as the hero, carrying the page's
+/* Dedicated-page header: the same ground as the hero, carrying the page's
    one h1 and a lead line, so the inner pages read as one site with the home. */
 .page-header {
   padding-block: 4rem;
@@ -695,10 +684,202 @@ button.button--accent:hover:not(:disabled) {
   font-size: 1.3rem;
 }
 
-/* About */
+/* Highlights: a deep-green strip of four short facts under the hero */
+.highlights {
+  background: var(--color-band);
+  color: var(--color-on-band);
+}
+
+.highlights-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.75rem 1.5rem;
+  margin: 0 auto;
+  padding-block: 1.25rem;
+  list-style: none;
+  font-size: var(--font-large);
+  font-weight: 600;
+}
+
+/* Getting started: three numbered steps */
+.steps-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step-number {
+  display: inline-grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: var(--font-large);
+  font-weight: 700;
+}
+
+.step-title {
+  margin: 0.75rem 0 0.25rem;
+  font-size: var(--font-heading);
+}
+
+.step p {
+  margin: 0;
+}
+
+/* How I can help: one white card per kind of training */
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* /services: wider cards, two across, for the longer titles. */
+.service-grid--page {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+}
+
+.service-card {
+  padding: 1.5rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.service-title {
+  margin: 0 0 0.5rem;
+  font-size: var(--font-large);
+}
+
+.service-card p {
+  margin: 0;
+}
+
+/* Links in the new service and FAQ pages get a full 48px tap target, like
+   the other in-text links (see .booking-price-note a). */
+.service-title a,
+.service-note a,
+.related-list a,
+.faq-item a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--min-target);
+}
+
+.service-title a {
+  color: var(--color-primary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.service-title a:hover {
+  color: var(--color-primary-dark);
+}
+
+/* Service pages: breadcrumbs above the header, text beside a photo. */
+.crumbs {
+  padding-top: 1.5rem;
+}
+
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-muted);
+}
+
+/* A visible separator, hidden from screen readers (the list already says it). */
+.crumbs li + li::before {
+  content: "›" / "";
+  padding-inline: 0.6rem;
+}
+
+.crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--min-target);
+  color: var(--color-primary);
+}
+
+.crumbs + .page-header {
+  padding-top: 1rem;
+}
+
+.service-page-grid {
+  align-items: start;
+}
+
+.service-page-grid > div > p:first-child {
+  margin-top: 0;
+}
+
+.service-points {
+  padding-left: 1.4rem;
+}
+
+.service-points li + li {
+  margin-top: 0.5rem;
+}
+
+.service-note {
+  font-weight: 600;
+}
+
+.related-list {
+  margin: 0;
+  padding-left: 1.4rem;
+  font-size: var(--font-large);
+}
+
+.related-list li + li {
+  margin-top: 0.5rem;
+}
+
+.related-list a,
+.service-note a,
+.faq-item a {
+  color: var(--color-primary);
+}
+
+/* /services: the doctor note between the cards and the closing call to action. */
+.health-note-band {
+  padding-bottom: 4rem;
+}
+
+/* FAQ: every answer open, questions as headings. */
+.faq-list {
+  max-width: 48rem;
+}
+
+.faq-item + .faq-item {
+  margin-top: 2.25rem;
+}
+
+.faq-question {
+  margin: 0 0 0.5rem;
+  font-size: var(--font-heading);
+  line-height: 1.25;
+}
+
+.faq-item p {
+  margin: 0 0 0.75rem;
+}
+
+/* About. Home: text beside the portrait. /about: one column of text. */
 .about-grid {
   display: grid;
-  grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
   gap: 3rem;
   align-items: center;
 }
@@ -707,11 +888,15 @@ button.button--accent:hover:not(:disabled) {
   width: 100%;
   height: auto;
   border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
 }
 
-/* The full About page bio runs long, so its photo stays at the top. */
-.about-grid:has(.about-philosophy) {
-  align-items: start;
+.about-full {
+  max-width: 52rem;
+}
+
+.about-full > p:first-child {
+  margin-top: 0;
 }
 
 .about-credentials {
@@ -737,21 +922,27 @@ button.button--accent:hover:not(:disabled) {
   font-weight: 700;
 }
 
+/* Certifications: a bulleted list in two columns (one on phones). */
 .cert-list {
   display: grid;
-  gap: 0.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem 2rem;
   margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: var(--font-large);
+  padding-left: 1.4rem;
 }
 
-/* A check mark, so each item reads as a credential without relying on colour. */
-.cert-list li::before {
-  content: "\2713";
-  margin-right: 0.6rem;
-  color: var(--color-accent);
-  font-weight: 700;
+/* A plain text link standing on its own line, still a full 48px tap target. */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--min-target);
+  color: var(--color-primary);
+  font-size: var(--font-large);
+  text-underline-offset: 4px;
+}
+
+.text-link:hover {
+  color: var(--color-primary-dark);
 }
 
 /* Pricing */
@@ -770,37 +961,35 @@ button.button--accent:hover:not(:disabled) {
   color: var(--color-text-muted);
 }
 
-.price-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-  gap: var(--space);
+/* One row per package, as a simple list: sessions, total, per-session cost. */
+.price-list {
+  max-width: 44rem;
   margin: 0;
   padding: 0;
   list-style: none;
+  border-top: 1px solid var(--color-line);
 }
 
-.price-card {
-  padding: 1.5rem;
-  border: 1px solid var(--color-line);
-  border-top: 5px solid var(--color-accent);
-  border-radius: var(--radius-lg);
-  background: var(--color-bg-tint);
-}
-
-.price-card p {
-  margin: 0;
+.price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.5rem;
+  padding-block: 0.85rem;
+  border-bottom: 1px solid var(--color-line);
 }
 
 .price-sessions {
+  min-width: 8rem;
   font-size: var(--font-large);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .price-total {
+  min-width: 5.5rem;
   color: var(--color-accent-dark);
-  font-size: clamp(2.2rem, 4vw, 2.8rem);
+  font-size: 1.5rem;
   font-weight: 700;
-  line-height: 1.2;
 }
 
 .price-each {
@@ -887,21 +1076,25 @@ button.button--accent:hover:not(:disabled) {
 /* Testimonials */
 .testimonial-list {
   display: grid;
-  gap: 3rem;
+  gap: 1.5rem;
   max-width: 48rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* Each quote is a pale-green card with a forest bar down its left edge. */
 .testimonial-card figure {
+  height: 100%;
   margin: 0;
+  padding: 1.5rem 1.75rem;
+  border-left: 5px solid var(--color-accent);
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  background: var(--color-bg-alt);
 }
 
 .testimonial-card blockquote {
   margin: 0 0 1rem;
-  padding: 0 0 0 1.5rem;
-  border-left: 5px solid var(--color-accent);
   font-size: var(--font-large);
   line-height: 1.6;
 }
@@ -920,8 +1113,13 @@ button.button--accent:hover:not(:disabled) {
   line-height: 1.45;
 }
 
+/* Home page: the first quote and a one-line excerpt, side by side on wide screens. */
+.testimonial-list--preview {
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  max-width: none;
+}
+
 .testimonial-card figcaption {
-  padding-left: 1.5rem;
   font-size: var(--font-large);
   font-weight: 700;
 }
@@ -931,6 +1129,11 @@ button.button--accent:hover:not(:disabled) {
 }
 
 /* Contact */
+/* "Ready to get started?" on the inner pages: left-aligned, like the page text. */
+.consult-box > * {
+  max-width: 48rem;
+}
+
 .contact-box {
   max-width: 48rem;
   text-align: center;
@@ -1019,24 +1222,30 @@ button.button--accent:hover:not(:disabled) {
 /* Footer */
 .site-footer {
   padding-block: 3rem 1.5rem;
-  border-top: 1px solid var(--color-border);
-  background: var(--color-surface);
+  background: var(--color-footer);
+  color: var(--color-on-footer);
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--color-footer-focus);
 }
 
 .site-footer-inner {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 2rem;
+  align-items: flex-start;
+  gap: 1.5rem 2rem;
 }
 
 .site-footer-brand {
   margin: 0 0 0.5rem;
-  font-size: var(--font-heading);
-  font-weight: 700;
+  font-size: var(--font-large);
+  font-weight: 400;
 }
 
 .site-footer p {
+  max-width: 18rem;
   margin: 0 0 0.75rem;
 }
 
@@ -1044,32 +1253,45 @@ button.button--accent:hover:not(:disabled) {
   display: inline-flex;
   align-items: center;
   min-height: var(--min-target);
+  color: var(--color-footer-link);
 }
 
+/* Every page in one wrapping row, like the header. */
 .footer-links {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  gap: 0 0.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .site-footer .nav-link {
-  padding-left: 0;
-  color: var(--color-primary);
+  padding-inline: 0.6rem;
+  color: var(--color-footer-link);
+  font-weight: 400;
+}
+
+.site-footer .nav-link[aria-current="page"] {
+  text-decoration-color: var(--color-footer-link);
 }
 
 .site-footer-legal {
   margin: 1.5rem 0 0 !important;
   padding-top: 1rem;
-  border-top: 1px solid var(--color-line);
-  color: var(--color-text-muted);
+  border-top: 1px solid var(--color-footer-line);
+  color: var(--color-footer-muted);
   font-size: 1rem;
 }
 
 @media (max-width: 56rem) {
-  .hero-grid {
+  .hero-grid,
+  .about-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-photo {
+    max-width: 28rem;
   }
 
   .hero-photo {
@@ -1118,9 +1340,8 @@ button.button--accent:hover:not(:disabled) {
     gap: 1.5rem;
   }
 
-  .about-photo {
-    max-width: 12rem;
-    margin-inline: auto;
+  .cert-list {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .nav-brand {

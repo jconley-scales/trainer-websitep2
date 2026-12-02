@@ -2,7 +2,10 @@ import Link from "next/link";
 import { SITE } from "@/lib/site";
 import { sectionClass, titleClass, type SectionProps } from "./types";
 
-/** Clients' own words. "preview" shows the first quote with a link to the rest. */
+/**
+ * Clients' own words. "preview" shows the first quote and a one-line excerpt
+ * from another client, with a link to the rest.
+ */
 export function TestimonialsSection({
   headingLevel = "h2",
   variant = "full",
@@ -36,10 +39,22 @@ export function TestimonialsSection({
               </figure>
             </li>
           ))}
+          {preview ? (
+            <li className="testimonial-card testimonial-card--short">
+              <figure>
+                <blockquote>
+                  <p>{SITE.testimonialHighlight.quote}</p>
+                </blockquote>
+                <figcaption>
+                  {SITE.testimonialHighlight.name}, {SITE.testimonialHighlight.context}
+                </figcaption>
+              </figure>
+            </li>
+          ) : null}
         </ul>
         {preview ? (
           <p className="section-more">
-            <Link className="button button-secondary" href="/testimonials">
+            <Link className="text-link" href="/testimonials">
               Read more testimonials
             </Link>
           </p>
