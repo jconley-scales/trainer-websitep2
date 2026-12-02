@@ -54,7 +54,7 @@ export function TestimonialsSection({
         </ul>
         {preview ? (
           <p className="section-more">
-            <Link className="button button-secondary" href="/testimonials">
+            <Link className="text-link" href="/testimonials">
               Read more testimonials
             </Link>
           </p>

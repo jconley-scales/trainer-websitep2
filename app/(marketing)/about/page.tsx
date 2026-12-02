@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <PageHeader title={`About ${SITE.trainerFirstName}`} lead={SITE.credentials} />
+      <PageHeader title={`About ${SITE.trainerFirstName}`} />
       <AboutSection page />
       <ConsultCta />
     </>

@@ -35,6 +35,12 @@
   --color-line: #d5e2da; /* hairline card and divider borders */
   --color-band: #0a5e3c; /* the deep-green highlights strip */
   --color-on-band: #ffffff; /* ≈7.8:1 on --color-band */
+  --color-footer: #13201b; /* the near-black green footer band */
+  --color-on-footer: #ffffff; /* ≈16.8:1 */
+  --color-footer-link: #9fc7b8; /* ≈9.1:1 */
+  --color-footer-muted: #a9b5ae; /* ≈7.9:1 */
+  --color-footer-line: #2f3d37;
+  --color-footer-focus: #f0b45a; /* ≈9.1:1, the focus ring on the dark band */
 
   /* Hero and page headers sit on the same ground as the page. */
   --color-hero: #fffdf9;
@@ -870,10 +876,10 @@ button.button--accent:hover:not(:disabled) {
   margin: 0 0 0.75rem;
 }
 
-/* About */
+/* About. Home: text beside the portrait. /about: one column of text. */
 .about-grid {
   display: grid;
-  grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
   gap: 3rem;
   align-items: center;
 }
@@ -882,11 +888,15 @@ button.button--accent:hover:not(:disabled) {
   width: 100%;
   height: auto;
   border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
 }
 
-/* The full About page bio runs long, so its photo stays at the top. */
-.about-grid:has(.about-philosophy) {
-  align-items: start;
+.about-full {
+  max-width: 52rem;
+}
+
+.about-full > p:first-child {
+  margin-top: 0;
 }
 
 .about-credentials {
@@ -912,21 +922,27 @@ button.button--accent:hover:not(:disabled) {
   font-weight: 700;
 }
 
+/* Certifications: a bulleted list in two columns (one on phones). */
 .cert-list {
   display: grid;
-  gap: 0.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem 2rem;
   margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: var(--font-large);
+  padding-left: 1.4rem;
 }
 
-/* A check mark, so each item reads as a credential without relying on colour. */
-.cert-list li::before {
-  content: "\2713";
-  margin-right: 0.6rem;
-  color: var(--color-accent);
-  font-weight: 700;
+/* A plain text link standing on its own line, still a full 48px tap target. */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--min-target);
+  color: var(--color-primary);
+  font-size: var(--font-large);
+  text-underline-offset: 4px;
+}
+
+.text-link:hover {
+  color: var(--color-primary-dark);
 }
 
 /* Pricing */
@@ -1113,6 +1129,11 @@ button.button--accent:hover:not(:disabled) {
 }
 
 /* Contact */
+/* "Ready to get started?" on the inner pages: left-aligned, like the page text. */
+.consult-box > * {
+  max-width: 48rem;
+}
+
 .contact-box {
   max-width: 48rem;
   text-align: center;
@@ -1201,24 +1222,30 @@ button.button--accent:hover:not(:disabled) {
 /* Footer */
 .site-footer {
   padding-block: 3rem 1.5rem;
-  border-top: 1px solid var(--color-border);
-  background: var(--color-surface);
+  background: var(--color-footer);
+  color: var(--color-on-footer);
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--color-footer-focus);
 }
 
 .site-footer-inner {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 2rem;
+  align-items: flex-start;
+  gap: 1.5rem 2rem;
 }
 
 .site-footer-brand {
   margin: 0 0 0.5rem;
-  font-size: var(--font-heading);
-  font-weight: 700;
+  font-size: var(--font-large);
+  font-weight: 400;
 }
 
 .site-footer p {
+  max-width: 18rem;
   margin: 0 0 0.75rem;
 }
 
@@ -1226,32 +1253,45 @@ button.button--accent:hover:not(:disabled) {
   display: inline-flex;
   align-items: center;
   min-height: var(--min-target);
+  color: var(--color-footer-link);
 }
 
+/* Every page in one wrapping row, like the header. */
 .footer-links {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  gap: 0 0.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .site-footer .nav-link {
-  padding-left: 0;
-  color: var(--color-primary);
+  padding-inline: 0.6rem;
+  color: var(--color-footer-link);
+  font-weight: 400;
+}
+
+.site-footer .nav-link[aria-current="page"] {
+  text-decoration-color: var(--color-footer-link);
 }
 
 .site-footer-legal {
   margin: 1.5rem 0 0 !important;
   padding-top: 1rem;
-  border-top: 1px solid var(--color-line);
-  color: var(--color-text-muted);
+  border-top: 1px solid var(--color-footer-line);
+  color: var(--color-footer-muted);
   font-size: 1rem;
 }
 
 @media (max-width: 56rem) {
-  .hero-grid {
+  .hero-grid,
+  .about-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-photo {
+    max-width: 28rem;
   }
 
   .hero-photo {
@@ -1300,9 +1340,8 @@ button.button--accent:hover:not(:disabled) {
     gap: 1.5rem;
   }
 
-  .about-photo {
-    max-width: 12rem;
-    margin-inline: auto;
+  .cert-list {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .nav-brand {

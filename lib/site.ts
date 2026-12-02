@@ -256,7 +256,7 @@ export const SITE = {
   testimonialHighlight: {
     name: "Gretchen R.",
     quote: "That was one of the best decisions I’ve ever made.",
-    context: "on her first session",
+    context: "on her first session. She has trained with Jervaughn regularly since 2021",
   },
   /** Clients' own words, exactly as published on the original site. The first is the home-page preview. */
   testimonials: [

@@ -44,8 +44,10 @@ describe("dedicated public pages", () => {
     expect(meta.description).toBeTruthy();
   });
 
-  it("about shows the whole bio, the philosophy, every certification and a real photo", () => {
+  it("about shows the credentials, the whole bio, the philosophy and every certification, with no photo", () => {
     const a = render(<AboutPage />);
+    expect(a.querySelector(".about-credentials")?.textContent).toBe(SITE.credentials);
+    expect(a.querySelector("img")).toBeNull();
     for (const p of SITE.about) expect(a.body.textContent).toContain(p);
     expect(a.body.textContent).toContain(SITE.philosophy);
     const certs = [...a.querySelectorAll(".cert-list li")].map((li) => li.textContent);
@@ -53,7 +55,6 @@ describe("dedicated public pages", () => {
     expect(certs).toHaveLength(6);
     expect(certs[0]).toBe("ACE Senior Fitness Specialist");
     expect(certs.at(-1)).toBe("Certified INSANITY Instructor");
-    expect(a.querySelector("img.about-photo")?.getAttribute("alt")).toBeTruthy();
   });
 
   it("pricing shows each labelled group with every package, its per-session cost and the assessment note", () => {
