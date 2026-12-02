@@ -9,7 +9,6 @@ import PrivacyPage, { metadata as privacyMeta } from "@/app/(marketing)/privacy/
 import TestimonialsPage, { metadata as testimonialsMeta } from "@/app/(marketing)/testimonials/page";
 import { SiteFooter } from "@/components/SiteFooter";
 import { formatUsd } from "@/lib/format";
-import { GALLERY } from "@/lib/photos";
 import { NAV_LINKS, SITE } from "@/lib/site";
 
 function render(node: React.ReactNode) {
@@ -144,6 +143,12 @@ describe("dedicated public pages", () => {
 });
 
 describe("home page", () => {
+  it("keeps the testimonial excerpt word for word from that client's testimonial", () => {
+    const { name, quote } = SITE.testimonialHighlight;
+    const source = SITE.testimonials.find((t) => t.name === name);
+    expect(source?.quote.join(" ")).toContain(quote);
+  });
+
   it("is a landing page: one h1, previews that link to each dedicated page", () => {
     const doc = render(<HomePage />);
     expect(doc.querySelectorAll("h1")).toHaveLength(1);
@@ -154,27 +159,32 @@ describe("home page", () => {
     expect(doc.body.textContent).toContain(SITE.about[0]);
     expect(doc.body.textContent).not.toContain(SITE.about[2]);
     expect(doc.body.textContent).not.toContain(SITE.philosophy);
-    // Every package price and the assessment note.
-    for (const { total } of SITE.pricing.flatMap((g) => g.prices)) {
-      expect(doc.body.textContent).toContain(formatUsd(total));
-    }
-    expect(doc.body.textContent).toContain(SITE.assessmentNote);
+    expect(doc.querySelector('a[href="/book"]')).not.toBeNull();
     // Every certification, under a subheading below the section's h2.
     const certs = [...doc.querySelectorAll(".cert-list li")].map((li) => li.textContent);
     expect(certs).toEqual([...SITE.certifications]);
     expect(doc.querySelector("h3.about-subtitle")?.textContent).toBe("Certifications");
-    // Only the first testimonial.
-    expect(doc.querySelectorAll(".testimonial-card")).toHaveLength(1);
+    // The first testimonial in full, plus one short excerpt.
+    expect(doc.querySelectorAll(".testimonial-card")).toHaveLength(2);
+    expect(doc.body.textContent).toContain(SITE.testimonials[0].quote[0]);
+    expect(doc.body.textContent).not.toContain(SITE.testimonials[1].quote[0]);
   });
 
-  it("shows every photo: hero, portrait and the whole gallery", () => {
+  it("walks through the highlights, the three steps and every service, in order", () => {
+    const doc = render(<HomePage />);
+    const items = (sel: string) => [...doc.querySelectorAll(sel)].map((el) => el.textContent);
+    expect(items(".highlights-list li")).toEqual([...SITE.highlights]);
+    expect(doc.querySelector("ol.steps-list")).not.toBeNull();
+    expect(items(".step-title")).toEqual(SITE.steps.map((s) => s.title));
+    expect(items(".service-title")).toEqual(SITE.services.map((s) => s.title));
+    const h2s = items("h2");
+    expect(h2s.slice(0, 3)).toEqual(["Getting started is simple", "How I can help", "About Jervaughn"]);
+  });
+
+  it("shows the hero photo and the trainer's portrait", () => {
     const doc = render(<HomePage />);
     expect(doc.querySelector("img.hero-photo")).not.toBeNull();
     expect(doc.querySelector("img.about-photo")).not.toBeNull();
-    expect(doc.querySelectorAll(".gallery-button")).toHaveLength(GALLERY.length);
-    for (const button of doc.querySelectorAll(".gallery-button")) {
-      expect(button.getAttribute("aria-label")).toMatch(/^View larger: \S/);
-    }
   });
 });
 

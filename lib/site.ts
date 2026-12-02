@@ -12,6 +12,52 @@ export const SITE = {
     "Personal training for older adults in Chittenden County, Vermont, with Jervaughn Scales, an ACE-certified personal trainer and senior fitness specialist.",
   credentials: "ACE-Certified Personal Trainer & Senior Fitness Specialist · Former pro basketball player",
   location: "Chittenden County, Vermont, in the comfort of your own home, or virtually from anywhere",
+  /** Home-page hero: the site's one big headline and its lead paragraph. */
+  hero: {
+    title: "Stronger, steadier, more independent, at any age",
+    lead: "Private personal training that helps older adults get stronger, improve their balance and mobility, and keep their independence. Every session is tailored to you, in your home or live over video, throughout Chittenden County, Vermont.",
+  },
+  /** The deep-green strip under the home-page hero: four short facts. */
+  highlights: [
+    "More than 20 years as a pro athlete",
+    "6 certifications, ACE and NASM",
+    "In-home across Chittenden County",
+    "Live virtual sessions, anywhere",
+  ],
+  /** "Getting started is simple" on the home page, in order. */
+  steps: [
+    {
+      title: "Say hello",
+      body: "Book online or send a message. Tell me what you want to be able to do again.",
+    },
+    {
+      title: "Meet and assess",
+      body: "Your first session includes a 15-minute assessment, so we start at exactly the right level for you.",
+    },
+    {
+      title: "Build your plan",
+      body: "We train, we adjust as you get stronger, and it stays safe, encouraging and enjoyable.",
+    },
+  ],
+  /** "How I can help" on the home page. */
+  services: [
+    {
+      title: "Senior personal training",
+      body: "One-on-one strength, mobility and balance work, tailored to your body and goals, starting from wherever you are today.",
+    },
+    {
+      title: "Balance and fall prevention",
+      body: "Targeted training so stairs, sidewalks and icy driveways feel surer underfoot again.",
+    },
+    {
+      title: "In-home training",
+      body: "I come to you with everything needed. Your living room, your pace. No driving, no gym.",
+    },
+    {
+      title: "Virtual training",
+      body: "Live coaching over video, from anywhere. Same trainer, same plan, same progress.",
+    },
+  ],
   /** The first paragraph doubles as the short "about me" on the home page. */
   about: [
     "I’m a certified personal trainer, and I help people of all ages reach their fitness goals, with a special focus on older adults. Whether you haven’t exercised in years, are coming back after an illness or injury, or simply want to stay strong and independent, we will start where you are and build from there.",
@@ -98,6 +144,15 @@ export const SITE = {
     firstSession?: number;
     prices: { sessions: number; total: number }[];
   }[],
+  /**
+   * A one-line excerpt shown beside the first testimonial on the home page.
+   * The quote must stay word for word from that client's testimonial below.
+   */
+  testimonialHighlight: {
+    name: "Gretchen R.",
+    quote: "That was one of the best decisions I’ve ever made.",
+    context: "on her first session",
+  },
   /** Clients' own words, exactly as published on the original site. The first is the home-page preview. */
   testimonials: [
     {
