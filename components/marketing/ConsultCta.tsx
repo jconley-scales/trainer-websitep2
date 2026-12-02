@@ -1,10 +1,14 @@
 import Link from "next/link";
 import { SITE } from "@/lib/site";
+import { sectionClass, type SectionProps } from "./types";
 
-/** Closing call to action at the foot of the dedicated pages. */
-export function ConsultCta() {
+/**
+ * Closing call to action at the foot of the dedicated pages. Tinted by
+ * default; pass tone="default" when the section above it is already tinted.
+ */
+export function ConsultCta({ tone = "alt" }: Pick<SectionProps, "tone">) {
   return (
-    <section className="section section--alt" aria-labelledby="consult-title">
+    <section className={sectionClass(tone)} aria-labelledby="consult-title">
       <div className="wrap contact-box">
         <h2 id="consult-title" className="section-title">
           Ready to get started?

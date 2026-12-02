@@ -25,7 +25,7 @@ export const PORTRAIT: Photo = {
   alt: "Jervaughn Scales standing beside a client on a leg-press machine at the gym",
 };
 
-/** Everything else, shown in the home-page photo grid. */
+/** Everything else, shown on the service pages (see SERVICE_PHOTOS). */
 export const GALLERY: readonly Photo[] = [
   {
     src: dsc0105,
@@ -48,3 +48,11 @@ export const GALLERY: readonly Photo[] = [
     alt: "Jervaughn helping a seated client with a hand-strength exercise in her kitchen",
   },
 ];
+
+/** One photo per service page, keyed by the service's slug in lib/site.ts. */
+export const SERVICE_PHOTOS: Record<string, Photo> = {
+  "senior-personal-training": GALLERY[1],
+  "balance-fall-prevention": GALLERY[0],
+  "in-home-personal-training": GALLERY[2],
+  "virtual-personal-training": GALLERY[4],
+};

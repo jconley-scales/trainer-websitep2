@@ -281,8 +281,10 @@ test.describe("/ (public home page)", () => {
 const PUBLIC_NAV = [
   ["Home", "/"],
   ["About", "/about"],
+  ["Services", "/services"],
   ["Pricing", "/pricing"],
   ["Testimonials", "/testimonials"],
+  ["FAQ", "/faq"],
   ["Contact", "/contact"],
 ] as const;
 
@@ -291,6 +293,14 @@ const PUBLIC_PAGES = [
   { path: "/pricing", nav: "Pricing", h1: "Session prices", title: /^Pricing \| / },
   { path: "/testimonials", nav: "Testimonials", h1: "What clients say", title: /^Testimonials \| / },
   { path: "/contact", nav: "Contact", h1: "Get in touch", title: /^Contact \| / },
+  { path: "/services", nav: "Services", h1: "Training services", title: /^Services \| / },
+  {
+    path: "/services/balance-fall-prevention",
+    nav: "Services",
+    h1: "Balance and fall prevention training for older adults",
+    title: /^Balance and fall prevention training for older adults \| /,
+  },
+  { path: "/faq", nav: "FAQ", h1: "Frequently asked questions", title: /^FAQ \| / },
 ] as const;
 
 /** The contact form's submit button is disabled until the page has hydrated. */

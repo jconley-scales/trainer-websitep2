@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { HealthNote } from "@/components/marketing/HealthNote";
 import { formatUsd } from "@/lib/format";
 import { SITE } from "@/lib/site";
@@ -6,20 +5,17 @@ import { sectionClass, titleClass, type SectionProps } from "./types";
 
 /**
  * Session prices, one labelled group per kind of training (1-on-1, partner,
- * and the virtual versions of each).
- * The full list is short, so both variants show every package; "preview" adds
- * a link to the Pricing page and "full" adds the per-session cost.
+ * and the virtual versions of each). Each package is one row: how many
+ * sessions, the total, then the per-session cost (or the single-session note).
  */
 export function PricingSection({
   headingLevel = "h2",
-  variant = "full",
   tone = "default",
   page = false,
-}: SectionProps) {
+}: Omit<SectionProps, "variant">) {
   const Heading = headingLevel;
   // Group headings sit one level below the section's (or page's) title.
   const GroupHeading = page || headingLevel === "h1" ? "h2" : "h3";
-  const preview = variant === "preview";
   return (
     <section
       className={sectionClass(tone)}
@@ -40,36 +36,26 @@ export function PricingSection({
               {group.title}
             </GroupHeading>
             <p className="price-group-intro">{group.intro}</p>
-            <ul className="price-grid" aria-labelledby={`price-group-${group.id}`}>
+            <ul className="price-list" aria-labelledby={`price-group-${group.id}`}>
               {group.prices.map(({ sessions, total }) => (
-                <li key={sessions} className="price-card">
-                  <p className="price-sessions">
+                <li key={sessions} className="price-row">
+                  <span className="price-sessions">
                     {sessions} {sessions === 1 ? "session" : "sessions"}
-                  </p>
-                  <p className="price-total">{formatUsd(total)}</p>
-                  {preview ? null : (
-                    <p className="price-each">
-                      {sessions > 1
-                        ? `${formatUsd(total / sessions)} per session`
-                        : group.firstSession !== undefined
-                          ? `First session ${formatUsd(group.firstSession)}`
-                          : "Pay as you go"}
-                    </p>
-                  )}
+                  </span>
+                  <span className="price-total">{formatUsd(total)}</span>
+                  <span className="price-each">
+                    {sessions > 1
+                      ? `${formatUsd(total / sessions)} per session`
+                      : group.firstSession !== undefined
+                        ? `First session ${formatUsd(group.firstSession)}`
+                        : "Pay as you go"}
+                  </span>
                 </li>
               ))}
             </ul>
           </div>
         ))}
-        {preview ? (
-          <p className="section-more">
-            <Link className="button button-secondary" href="/pricing">
-              See pricing details
-            </Link>
-          </p>
-        ) : (
-          <HealthNote />
-        )}
+        <HealthNote />
       </div>
     </section>
   );

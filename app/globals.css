@@ -736,6 +736,11 @@ button.button--accent:hover:not(:disabled) {
   list-style: none;
 }
 
+/* /services: wider cards, two across, for the longer titles. */
+.service-grid--page {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+}
+
 .service-card {
   padding: 1.5rem;
   border: 1px solid var(--color-line);
@@ -751,6 +756,118 @@ button.button--accent:hover:not(:disabled) {
 
 .service-card p {
   margin: 0;
+}
+
+/* Links in the new service and FAQ pages get a full 48px tap target, like
+   the other in-text links (see .booking-price-note a). */
+.service-title a,
+.service-note a,
+.related-list a,
+.faq-item a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--min-target);
+}
+
+.service-title a {
+  color: var(--color-primary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.service-title a:hover {
+  color: var(--color-primary-dark);
+}
+
+/* Service pages: breadcrumbs above the header, text beside a photo. */
+.crumbs {
+  padding-top: 1.5rem;
+}
+
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-muted);
+}
+
+/* A visible separator, hidden from screen readers (the list already says it). */
+.crumbs li + li::before {
+  content: "›" / "";
+  padding-inline: 0.6rem;
+}
+
+.crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--min-target);
+  color: var(--color-primary);
+}
+
+.crumbs + .page-header {
+  padding-top: 1rem;
+}
+
+.service-page-grid {
+  align-items: start;
+}
+
+.service-page-grid > div > p:first-child {
+  margin-top: 0;
+}
+
+.service-points {
+  padding-left: 1.4rem;
+}
+
+.service-points li + li {
+  margin-top: 0.5rem;
+}
+
+.service-note {
+  font-weight: 600;
+}
+
+.related-list {
+  margin: 0;
+  padding-left: 1.4rem;
+  font-size: var(--font-large);
+}
+
+.related-list li + li {
+  margin-top: 0.5rem;
+}
+
+.related-list a,
+.service-note a,
+.faq-item a {
+  color: var(--color-primary);
+}
+
+/* /services: the doctor note between the cards and the closing call to action. */
+.health-note-band {
+  padding-bottom: 4rem;
+}
+
+/* FAQ: every answer open, questions as headings. */
+.faq-list {
+  max-width: 48rem;
+}
+
+.faq-item + .faq-item {
+  margin-top: 2.25rem;
+}
+
+.faq-question {
+  margin: 0 0 0.5rem;
+  font-size: var(--font-heading);
+  line-height: 1.25;
+}
+
+.faq-item p {
+  margin: 0 0 0.75rem;
 }
 
 /* About */
@@ -828,37 +945,35 @@ button.button--accent:hover:not(:disabled) {
   color: var(--color-text-muted);
 }
 
-.price-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-  gap: var(--space);
+/* One row per package, as a simple list: sessions, total, per-session cost. */
+.price-list {
+  max-width: 44rem;
   margin: 0;
   padding: 0;
   list-style: none;
+  border-top: 1px solid var(--color-line);
 }
 
-.price-card {
-  padding: 1.5rem;
-  border: 1px solid var(--color-line);
-  border-top: 5px solid var(--color-accent);
-  border-radius: var(--radius-lg);
-  background: var(--color-bg-tint);
-}
-
-.price-card p {
-  margin: 0;
+.price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.5rem;
+  padding-block: 0.85rem;
+  border-bottom: 1px solid var(--color-line);
 }
 
 .price-sessions {
+  min-width: 8rem;
   font-size: var(--font-large);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .price-total {
+  min-width: 5.5rem;
   color: var(--color-accent-dark);
-  font-size: clamp(2.2rem, 4vw, 2.8rem);
+  font-size: 1.5rem;
   font-weight: 700;
-  line-height: 1.2;
 }
 
 .price-each {
@@ -945,21 +1060,25 @@ button.button--accent:hover:not(:disabled) {
 /* Testimonials */
 .testimonial-list {
   display: grid;
-  gap: 3rem;
+  gap: 1.5rem;
   max-width: 48rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* Each quote is a pale-green card with a forest bar down its left edge. */
 .testimonial-card figure {
+  height: 100%;
   margin: 0;
+  padding: 1.5rem 1.75rem;
+  border-left: 5px solid var(--color-accent);
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  background: var(--color-bg-alt);
 }
 
 .testimonial-card blockquote {
   margin: 0 0 1rem;
-  padding: 0 0 0 1.5rem;
-  border-left: 5px solid var(--color-accent);
   font-size: var(--font-large);
   line-height: 1.6;
 }
@@ -985,7 +1104,6 @@ button.button--accent:hover:not(:disabled) {
 }
 
 .testimonial-card figcaption {
-  padding-left: 1.5rem;
   font-size: var(--font-large);
   font-weight: 700;
 }
