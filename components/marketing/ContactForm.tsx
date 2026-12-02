@@ -61,7 +61,11 @@ export function ContactForm() {
       </h2>
       <p className="contact-form-help">
         Ask a question or tell {SITE.trainerFirstName} about your goals. He will
-        reply by email.
+        reply by email. Prefer to talk? Call{" "}
+        <a className="contact-form-phone" href={SITE.phone.href}>
+          {SITE.phone.display}
+        </a>
+        .
       </p>
       <HealthNote />
       <PrivacyNote />

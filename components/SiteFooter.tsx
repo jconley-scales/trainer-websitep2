@@ -11,6 +11,9 @@ export function SiteFooter() {
           <p className="site-footer-brand">{SITE.name}</p>
           <p>{SITE.tagline}</p>
           <p>
+            <a href={SITE.phone.href}>{SITE.phone.display}</a>
+          </p>
+          <p>
             <Link href="/contact">Send {SITE.trainerFirstName} a message</Link>
           </p>
         </div>
