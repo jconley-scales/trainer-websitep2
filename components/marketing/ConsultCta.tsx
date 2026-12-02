@@ -21,6 +21,9 @@ export function ConsultCta({ tone = "alt" }: Pick<SectionProps, "tone">) {
           <Link className="button button-secondary button--lg" href="/contact">
             Ask a question
           </Link>
+          <a className="button button-secondary button--lg" href={SITE.phone.href}>
+            Call {SITE.phone.display}
+          </a>
         </div>
       </div>
     </section>

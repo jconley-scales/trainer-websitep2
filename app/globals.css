@@ -526,6 +526,30 @@ button.slot-row:hover:not(:disabled) {
   font-weight: 700;
 }
 
+/* The trainer's number beside the header button: a link, bold, full tap target. */
+.nav-phone {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--min-target);
+  padding: 0 0.75rem;
+  color: var(--color-primary);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.nav-phone:hover {
+  color: var(--color-primary-dark);
+}
+
+/* In the contact form's help sentence; tall enough to tap, kept on one line. */
+.contact-form-phone {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--min-target);
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
 .nav-cta:hover {
   background: var(--color-bg);
   color: var(--color-primary);

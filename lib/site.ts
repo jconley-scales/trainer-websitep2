@@ -7,6 +7,8 @@ export const SITE = {
   trainer: "Jervaughn Scales",
   trainerFirstName: "Jervaughn",
   copyrightYear: 2026,
+  /** The trainer's phone, shown in the header, footer, calls to action, contact page and FAQ. */
+  phone: { display: "(802) 343-8395", href: "tel:+18023438395" },
   tagline: "Personal training for older adults in Chittenden County, Vermont.",
   description:
     "Personal training for older adults in Chittenden County, Vermont, with Jervaughn Scales, an ACE-certified personal trainer and senior fitness specialist.",
@@ -109,7 +111,7 @@ export const SITE = {
   ],
   /** Lead line for /faq. */
   faqIntro:
-    "The things people most often ask before their first session. Anything else? Send me a message.",
+    "The things people most often ask before their first session. Anything else? Send me a message or call (802) 343-8395.",
   /**
    * /faq, in order. Prices quoted in an answer must match `pricing` below
    * (a unit test checks every dollar amount).
@@ -154,7 +156,7 @@ export const SITE = {
     },
     {
       question: "How do I get started?",
-      answer: "Book a session on the booking page or send a message through the contact form. I will get back to you, and we will start at exactly the right level for you.",
+      answer: "Book a session on the booking page, send a message through the contact form, or call (802) 343-8395. I will get back to you, and we will start at exactly the right level for you.",
     },
   ],
   /** "What happens next" on the contact page, in order. */

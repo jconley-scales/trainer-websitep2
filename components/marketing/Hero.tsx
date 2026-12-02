@@ -20,9 +20,9 @@ export function Hero() {
             <Link className="button button-secondary button--lg" href="/pricing">
               See prices
             </Link>
-            <Link className="button button-secondary button--lg" href="/contact">
-              Send a message
-            </Link>
+            <a className="button button-secondary button--lg" href={SITE.phone.href}>
+              Call {SITE.phone.display}
+            </a>
           </div>
           <p className="hero-credentials">{SITE.credentials}</p>
         </div>

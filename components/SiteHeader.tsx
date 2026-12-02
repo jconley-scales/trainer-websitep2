@@ -23,6 +23,9 @@ export function SiteHeader() {
           <Link className="nav-cta" href="/book">
             Book a session
           </Link>
+          <a className="nav-phone" href={SITE.phone.href}>
+            {SITE.phone.display}
+          </a>
         </nav>
       </div>
     </header>

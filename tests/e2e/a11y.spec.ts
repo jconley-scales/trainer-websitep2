@@ -236,7 +236,6 @@ test.describe("/ (public home page)", () => {
     const main = page.locator("main#main-content");
     for (const [name, href] of [
       ["See prices", "/pricing"],
-      ["Send a message", "/contact"],
       ["See prices and packages", "/pricing"],
       ["Read more about Jervaughn", "/about"],
       ["Read more testimonials", "/testimonials"],
@@ -245,6 +244,10 @@ test.describe("/ (public home page)", () => {
       await expect(main.getByRole("link", { name, exact: true })).toHaveAttribute("href", href);
     }
     await expect(main.getByRole("link", { name: "Book a session" })).toHaveCount(2);
+    // The hero and the closing call to action both offer a call.
+    const call = main.getByRole("link", { name: "Call (802) 343-8395", exact: true });
+    await expect(call).toHaveCount(2);
+    for (const link of await call.all()) await expect(link).toHaveAttribute("href", "tel:+18023438395");
     await expect(main.locator(".highlights-list li")).toHaveCount(4);
     await expect(main.locator(".steps-list > li")).toHaveCount(3);
     await expect(main.locator(".service-card")).toHaveCount(4);
@@ -385,10 +388,15 @@ test.describe("/privacy (public page, footer only)", () => {
 });
 
 test.describe("public page content and links", () => {
-  test("contact publishes no email or phone, and the form posts to the server, never the URL", async ({ page }) => {
+  test("contact publishes no email, only the trainer's phone, and the form posts to the server, never the URL", async ({ page }) => {
     await page.goto("/contact");
     const main = page.locator("main#main-content");
-    await expect(page.locator('a[href^="mailto:"], a[href^="tel:"]')).toHaveCount(0);
+    await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
+    // Header, contact form and footer each offer the trainer's number, and no other.
+    const tel = page.locator('a[href^="tel:"]');
+    await expect(tel).toHaveCount(3);
+    for (const link of await tel.all()) await expect(link).toHaveAttribute("href", "tel:+18023438395");
+    await expect(main.getByRole("link", { name: "(802) 343-8395" })).toBeVisible();
     await expect(main.getByLabel("Your name")).toBeVisible();
     await expect(main.getByLabel("Your email")).toBeVisible();
     await expect(main.getByLabel("Your message")).toBeVisible();

@@ -90,9 +90,12 @@ describe("dedicated public pages", () => {
     }
   });
 
-  it("contact publishes no email or phone and has a message form with an email field", () => {
+  it("contact publishes no email, offers the trainer's phone, and has a message form with an email field", () => {
     const doc = render(<ContactPage />);
-    expect(doc.querySelector('a[href^="mailto:"], a[href^="tel:"]')).toBeNull();
+    expect(doc.querySelector('a[href^="mailto:"]')).toBeNull();
+    const tel = [...doc.querySelectorAll('a[href^="tel:"]')];
+    expect(tel.length).toBeGreaterThan(0);
+    for (const a of tel) expect(a.getAttribute("href")).toBe(SITE.phone.href);
     expect(doc.querySelector("form")).not.toBeNull();
     expect(doc.querySelector('input[type="email"]')).not.toBeNull();
   });
@@ -259,10 +262,16 @@ describe("FAQ", () => {
     for (const price of quoted) expect(listed, price).toContain(price);
   });
 
-  it("never publishes a phone number or email address", () => {
-    const text = SITE.faq.map((f) => f.answer).join(" ");
-    expect(text).not.toMatch(/\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4}/);
+  it("gives no email address, and no phone number but the trainer's", () => {
+    const text = [SITE.faqIntro, ...SITE.faq.map((f) => f.answer)].join(" ");
+    const phones = text.match(/\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4}/g) ?? [];
+    expect(phones.length).toBeGreaterThan(0);
+    for (const phone of phones) expect(phone).toBe(SITE.phone.display);
     expect(text).not.toMatch(/@/);
+  });
+
+  it("the phone link dials the number it shows", () => {
+    expect(SITE.phone.href).toBe(`tel:+1${SITE.phone.display.replace(/\D/g, "")}`);
   });
 });
 

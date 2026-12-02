@@ -29,6 +29,9 @@ export function ContactSection({
             <Link className="button button-secondary button--lg" href="/contact">
               Get in touch<span className="visually-hidden"> with {SITE.trainerFirstName}</span>
             </Link>
+            <a className="button button-secondary button--lg" href={SITE.phone.href}>
+              Call {SITE.phone.display}
+            </a>
           </div>
         </div>
       </section>
