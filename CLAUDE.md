@@ -1,4 +1,4 @@
-# Peak Form Training — trainer website
+# My Older Fitness (myolderfitness.com) — trainer website
 
 Marketing site and booking system for a one-to-one personal trainer whose clients
 are mostly beginners and adults 50+. Visitors browse the site and request a
