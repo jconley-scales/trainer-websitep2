@@ -1,4 +1,4 @@
-# Peak Form Training bookings
+# My Older Fitness bookings
 
 A one-to-one personal trainer's booking system: visitors request sessions from the website, and the trainer confirms, cancels or adds them.
 
